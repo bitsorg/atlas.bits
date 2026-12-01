@@ -72,6 +72,15 @@ overrides:
   hijing:
     version: "1.383bs.2.atlas20260625"   # hijing-1.383bs.2.atlas20260625.patch present (gated)
     tag: "1.383bs.2.atlas20260625"
+  # lcg.bits now carries plain 2.3.0, as lcgcmake's generators do; ATLAS keeps
+  # the patched 2.2.4.atlas1, whose patch the recipe gates by version. The
+  # tarball name does not follow the version here, so it is named too.
+  recola:
+    version: "2.2.4.atlas1"
+    tag: "2.2.4.atlas1"
+    sources:
+      - https://lcgpackages.web.cern.ch/tarFiles/sources/MCGeneratorsTarFiles/recola2-2.2.4.tar.gz
+
   # The 3.5.11 tarball; the recipe's 3.5.11.atlas16 patch applies by version.
   madgraph5amc:
     version: "3.5.11.atlas16"
