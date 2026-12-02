@@ -128,9 +128,10 @@ AthenaExternals, which `atlasexternals` already builds with ATLAS's own filter.
 ## Notes for ATLAS users
 
 - **Always pass the release on the command line** (`--set release=LCG_110`, or record it
-  with `bits use` as above). The value selects the `lcg.bits` and `stacks.bits` branches
-  and the CVMFS `{release}` path segment. It also enters every package hash. A release
-  chosen any other way hashes differently, so nothing built by the other groups is reused.
+  with `bits use` as above). The value names the CVMFS `{release}` path segment and, by
+  default, the `lcg.bits` branch; `--set lcg_branch=<branch>` moves the recipe pool
+  alone and `--set stacks_branch=<branch>` the policy layer. `release` no longer enters
+  the build environment, so choosing it a different way no longer hashes differently.
   `lcg-view` stops with an error on the default `main`, because the ATLAS manifest needs
   an LCG release number.
 - **The LCG view.** `lcg-view` uses `bits overlay lcg` to write

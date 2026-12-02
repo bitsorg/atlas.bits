@@ -9,8 +9,28 @@ requires:
   - stacks.bits
 
 variables:
-  # LCG release, --set release=LCG_110, as in stacks.bits (so the LCG hashes match).
-  release: "main"
+  # Also declared in stacks.bits' defaults-release.sh, and needed here as well:
+  # the provider overrides below are expanded on the FIRST defaults pass, before
+  # stacks.bits is on BITS_PATH, and an unresolved %(...)s there is fatal. This
+  # overlay comes later in the chain, so these are the values that take effect —
+  # keep them in step with the base.
+  #   release        where this publishes: the CVMFS {release} path segment
+  #   lcg_branch     the recipe pool, the release's unless set
+  #   stacks_branch  the policy layer, trunk unless set
+  # All export: false, so a --set of them stays out of env. That makes `release`
+  # hash-neutral — except for lcg-view, whose version_from: release makes the
+  # release its version. `lcg_branch` and `stacks_branch` do move hashes, each
+  # through the text it selects: recipes for one, this base's env: and
+  # package_family for the other.
+  release:
+    value: main
+    export: false
+  lcg_branch:
+    value: "%(release)s"
+    export: false
+  stacks_branch:
+    value: main
+    export: false
   # Athena ref, --set athena_release=release/25.0.75 (or main, a commit); it also
   # picks atlasexternals. Not exported: a change rebuilds only athena and atlasexternals.
   athena_release:
@@ -21,11 +41,11 @@ variables:
 
 # ===== LCG_110 _ATLAS_5 externals deltas (base lcg.bits LCG_110 + these) =====
 overrides:
-  # Recipe pool and policy layer at the branch named by `release`.
+  # Recipe pool and policy layer, each at the branch its own variable names.
   lcg.bits:
-    tag: "%(release)s"
+    tag: "%(lcg_branch)s"
   stacks.bits:
-    tag: "%(release)s"
+    tag: "%(stacks_branch)s"
 
   # Straight version pins (recipe present, no patch coupling):
   compilebox:
