@@ -34,6 +34,9 @@ plat="${LCG_PLATFORM:-${EFFECTIVE_ARCHITECTURE:?}}"
 # `bits overlay lcg` scans the built LCG closure and writes the manifest straight
 # into $INSTALLROOT/LCG_${relnum}${postfix}/... (so lcg-view installs directly).
 wd="${WORK_DIR:-${BITS_WORK_DIR:-$PWD}}"
+mkdir -p "$INSTALLROOT/etc/lcg-view"
+# --entries: per package its line, version-revision, family, arch and CVMFS
+# templates, for the rewrite of the manifest on a CVMFS publish (below).
 "${BITS_SCRIPT_DIR:?}/bits" overlay lcg \
     --architecture "$EFFECTIVE_ARCHITECTURE" \
     --work-dir "$wd" \
@@ -41,34 +44,8 @@ wd="${WORK_DIR:-${BITS_WORK_DIR:-$PWD}}"
     --version-number "$relnum" \
     --postfix "$postfix" \
     --out "$INSTALLROOT" \
-    --closure "$INSTALLROOT/.meta.json"
-
-# Per-entry publish identity (templates, version-revision, family, arch) for the
-# CVMFS rewrite below. Same scan as the overlay, so the entries match its lines.
-mkdir -p "$INSTALLROOT/etc/lcg-view"
-python3 - "$wd" "$EFFECTIVE_ARCHITECTURE" "$INSTALLROOT/etc/lcg-view/entries.json" <<\PY
-import json, os, sys
-sys.path.insert(0, os.environ["BITS_SCRIPT_DIR"])
-from bits_helpers.overlay.lcg import closure_of, collect, manifest_line
-wd, arch, out = sys.argv[1:]
-records, _, errors = collect(wd, arch, closure_of(os.environ["INSTALLROOT"] + "/.meta.json"))
-if errors:
-    sys.exit("lcg-view: " + "; ".join(errors))
-entries = []
-for name, (install_dir, meta) in sorted(records.items()):
-    pkg = meta["package"]
-    rev = str(pkg.get("revision") or "")
-    entries.append({
-        "name": name,
-        "line": manifest_line(name, os.path.abspath(install_dir), meta),
-        "pkg": pkg["name"], "version": pkg["version"], "revision": rev,
-        "tag": pkg["version"] + ("-" + rev if rev else ""),
-        "family": pkg.get("pkg_family") or "",
-        "arch": pkg.get("effective_architecture") or arch,
-        "templates": meta.get("cvmfs_templates") or {}})
-with open(out, "w") as fh:
-    json.dump(entries, fh, indent=1)
-PY
+    --closure "$INSTALLROOT/.meta.json" \
+    --entries "$INSTALLROOT/etc/lcg-view/entries.json"
 
 # On a CVMFS publish (bits cvmfs publish: INSTALL_BASE under /cvmfs, templated
 # layout) the manifest must name where the OTHER packages are published. That is
