@@ -132,7 +132,7 @@ AthenaExternals, which `atlasexternals` already builds with ATLAS's own filter.
   default, the `lcg.bits` branch; `--set lcg_branch=<branch>` moves the recipe pool
   alone and `--set stacks_branch=<branch>` the policy layer. `release` no longer enters
   the build environment, so choosing it a different way no longer hashes differently.
-  `lcg-view` stops with an error on the default `main`, because the ATLAS manifest needs
+  `lcg-view` stops with an error on `main`, because the ATLAS manifest needs
   an LCG release number.
 - **The LCG view.** `lcg-view` uses `bits overlay lcg` to write
   `LCG_110_ATLAS_5/LCG_externals_<platform>.txt` and `LCG_generators_<platform>.txt` over
@@ -148,7 +148,7 @@ AthenaExternals, which `atlasexternals` already builds with ATLAS's own filter.
 - **Known gaps.** `tauolacpp` builds `1.1.9.atlas1`, because no `atlas2` patch exists
   yet. The `jax_cuda12_*` packages have no recipe in `lcg.bits`. The `cuda` and `cudnn`
   pins (13.3.1, 9.20.0.48) are newer than the `lcg.bits` recipes support today.
-- **What is built.** `athena_release` (default `main`) is the athena ref of both
+- **What is built.** `athena_release` (default `release/25.0.71` on this branch) is the athena ref of both
   `Athena` and `atlasexternals`: its `externals.txt` picks the atlasexternals version,
   built with that version's own package filter plus CrestApi. The ref must use the LCG
   that `lcg-view` provides (`LCG_110_ATLAS_5`: 25.0.71 and later), or the build stops.
