@@ -1,16 +1,17 @@
 package: lcg-generators
-description: ATLAS LCG generators (top-level), seeded from LCG_110_ATLAS_5 (x86_64-el9-gcc15-opt)
+description: ATLAS LCG generators (top-level), seeded from LCG_110_ATLAS_5 (x86_64-el9-gcc15-opt), plus ggxy (_ATLAS_10)
 version: "1"
 license: Apache-2.0
 requires:
   - lcg.bits
   - CMake
   - apfel
-  - compilebox
+  - "compilebox:(?!aarch64)"   # as lcgcmake: no compilebox (nor ggxy) on aarch64
   - contur
   - crmc
   - epos4
   - evtgen
+  - "ggxy:(?!aarch64)"   # _ATLAS_10, for compilebox 08.17; not on aarch64, as lcgcmake
   - herwig3
   - hijing
   - hto4l

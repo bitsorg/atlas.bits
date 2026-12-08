@@ -2,7 +2,7 @@ package: defaults-atlas
 version: v1
 
 # ATLAS overlay on stacks.bits (--defaults atlas::gcc15::opt): release tracking and
-# the LCG_110 _ATLAS_5 deltas. The LCG postfix and platform live on lcg-view and
+# the LCG_110 _ATLAS_10 deltas. The LCG postfix and platform live on lcg-view and
 # atlasexternals, so the LCG externals keep stacks' hashes.
   
 requires:
@@ -39,7 +39,7 @@ variables:
 
 # The ATLAS CVMFS namespace and layout are in cvmfs.yaml.
 
-# ===== LCG_110 _ATLAS_5 externals deltas (base lcg.bits LCG_110 + these) =====
+# ===== LCG_110 _ATLAS_10 externals deltas (base lcg.bits + these) =====
 overrides:
   # Recipe pool and policy layer, each at the branch its own variable names.
   lcg.bits:
@@ -48,9 +48,12 @@ overrides:
     tag: "%(stacks_branch)s"
 
   # Straight version pins (recipe present, no patch coupling):
+  # The tarball is named by the author tag, ATLASOTF-08-17.
   compilebox:
-    version: "08.14"
-    tag: "08.14"
+    version: "08.17"
+    tag: "08.17"
+    sources:
+      - https://lcgpackages.web.cern.ch/tarFiles/sources/MCGeneratorsTarFiles/compilebox-ATLASOTF-08-17.tar.gz
   herwig3:
     version: "7.3.0p1"
   sherpa:
@@ -58,6 +61,10 @@ overrides:
   sherpa-openmpi:
     version: "3.0.4.openmpi3"
     tag: "3.0.4.openmpi3"
+    sources:          # the recipe names its tarball literally
+      - https://lcgpackages.web.cern.ch/tarFiles/sources/MCGeneratorsTarFiles/sherpa-v3.0.4.tar.gz
+  superchic:
+    version: "5.7.3"
   thep8i:
     version: "2.0.6"
   xrootd:
@@ -72,7 +79,7 @@ overrides:
   cppcheck:
     version: "2.20.0"
   rivet:
-    version: "4.1.2"
+    version: "4.1.4"
   thepeg:
     version: "2.3.0"
   vbfnlo:
@@ -101,14 +108,14 @@ overrides:
     sources:
       - https://lcgpackages.web.cern.ch/tarFiles/sources/MCGeneratorsTarFiles/recola2-2.2.4.tar.gz
 
-  # The 3.5.11 tarball; the recipe's 3.5.11.atlas16 patch applies by version.
+  # The 3.8.1 tarball; the recipe's 3.8.1.atlas2 patch applies by version.
   madgraph5amc:
-    version: "3.5.11.atlas16"
-    tag: "3.5.11.atlas16"
+    version: "3.8.1.atlas2"
+    tag: "3.8.1.atlas2"
     sources:
-      - https://lcgpackages.web.cern.ch/tarFiles/sources/MCGeneratorsTarFiles/MG5_aMC_v3.5.11.tar.gz
+      - https://lcgpackages.web.cern.ch/tarFiles/sources/MCGeneratorsTarFiles/MG5_aMC_v3.8.1.tar.gz
 
-  # _ATLAS_5 lists atlas2, but no atlas2 patch exists anywhere yet.
+  # _ATLAS_10 lists atlas2, but no atlas2 patch exists anywhere yet.
   tauolacpp:
     version: "1.1.9.atlas1"
 

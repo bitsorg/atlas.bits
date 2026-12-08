@@ -120,7 +120,7 @@ AthenaExternals, which `atlasexternals` already builds with ATLAS's own filter.
 
 | Message | Cause and fix |
 |---|---|
-| `this Athena wants LCG_<N><postfix>; lcg-view provides ...` | The athena ref wants another LCG than `lcg-view` makes (`LCG_110_ATLAS_5`, for Athena 25.0.71 to 25.0.75). Another postfix needs `lcg-view.sh` and `atlasexternals.sh` changed. |
+| `this Athena wants LCG_<N><postfix>; lcg-view provides ...` | The athena ref wants another LCG than `lcg-view` makes (`LCG_110_ATLAS_10`, for Athena 25.0.81 and main). Another postfix needs `lcg-view.sh` and `atlasexternals.sh` changed. |
 | `Athena <version> needs gcc15 ...` | Athena 25.0.74 and later: build with `--defaults atlas::gcc15::opt`. |
 | A download or clone fails in `atlasexternals` or `Athena` | The build needs the network (Prerequisites); with `--sandbox`, the recipes already allow it. |
 
@@ -133,12 +133,12 @@ AthenaExternals, which `atlasexternals` already builds with ATLAS's own filter.
   the build environment, so choosing it a different way no longer hashes differently.
   The LCG number and flavour of the manifest are fixed in `lcg-view.sh`, not taken from it.
 - **The LCG view.** `lcg-view` uses `bits overlay lcg` to write
-  `LCG_110_ATLAS_5/LCG_externals_<platform>.txt` and `LCG_generators_<platform>.txt` over
+  `LCG_110_ATLAS_10/LCG_externals_<platform>.txt` and `LCG_generators_<platform>.txt` over
   the bits-built closure of `lcg-externals` and `lcg-generators`. The package
   directories in these files point straight at the bits install prefixes. ATLAS's own
   `find_package(LCG 110 EXACT)` (AtlasLCG) reads them, so no ATLAS CMake is changed.
-- **The `_ATLAS_5` flavour.** `defaults-atlas.sh` applies the deltas of lcgcmake
-  `heptools-110_ATLAS_5.cmake` on top of the neutral `lcg.bits` LCG_110 branch:
+- **The `_ATLAS_10` flavour.** `defaults-atlas.sh` applies the deltas of lcgcmake
+  `heptools-110_ATLAS_10.cmake` on top of the neutral `lcg.bits` pool:
   generator and xrootd version pins, the ATLAS-patched `epos4`, `hijing` and
   `madgraph5amc` versions, and the CUDA stack. It also disables `DD4hep` and `acts`
   (AthenaExternals builds its own GeoModel and ACTS), `R`, `rpy2`, `onnxruntime` and
@@ -149,7 +149,7 @@ AthenaExternals, which `atlasexternals` already builds with ATLAS's own filter.
 - **What is built.** `athena_release` (default `main`) is the athena ref of both
   `Athena` and `atlasexternals`: its `externals.txt` picks the atlasexternals version,
   built with that version's own package filter plus CrestApi. The ref must use the LCG
-  that `lcg-view` provides (`LCG_110_ATLAS_5`: 25.0.71 and later), or the build stops.
+  that `lcg-view` provides (`LCG_110_ATLAS_10`: 25.0.81 and main), or the build stops.
   Athena 25.0.74 and later need gcc15 (`athena.sh` checks the compiler first); build an
   older ref with the compiler it was released with, e.g. `--defaults atlas::gcc14::opt`.
   `Athena` currently builds only the `AthExHelloWorld` example and what
@@ -169,9 +169,9 @@ AthenaExternals, which `atlasexternals` already builds with ATLAS's own filter.
 
 | File | Purpose |
 |---|---|
-| `defaults-atlas.sh` | ATLAS overlay: `stacks.bits` base, release tracking, CVMFS layout, `_ATLAS_5` deltas and disables |
-| `lcg-externals.sh`, `lcg-generators.sh` | ATLAS's top-level LCG externals and generators (from the `LCG_110_ATLAS_5` manifest) |
-| `lcg-view.sh` | Writes the `LCG_<N>_ATLAS_5` manifests over the bits-built LCG closure |
+| `defaults-atlas.sh` | ATLAS overlay: `stacks.bits` base, release tracking, CVMFS layout, `_ATLAS_10` deltas and disables |
+| `lcg-externals.sh`, `lcg-generators.sh` | ATLAS's top-level LCG externals and generators (from the `LCG_110_ATLAS_10` manifest) |
+| `lcg-view.sh` | Writes the `LCG_<N>_ATLAS_10` manifests over the bits-built LCG closure |
 | `atlasexternals.sh` | AthenaExternals, built with ATLAS's `build_externals.sh` |
 | `athena.sh` | Athena, built with ATLAS's `build.sh` |
 | `setupATLAS.sh` | Optional `setupATLAS` replacement that uses the bits-built LCG view and projects |

@@ -11,10 +11,10 @@ requires:
 build_requires:
   - bits-recipe-tools
 env:
-  # The directory containing LCG_110_ATLAS_5/, read by consumers.
+  # The directory containing LCG_110_ATLAS_10/, read by consumers.
   LCG_RELEASE_BASE: "$LCG_VIEW_ROOT"
   # Names LCG_<N><postfix>; here, not in the shared defaults, to keep stacks' hashes.
-  LCG_VERSION_POSTFIX: "_ATLAS_5"
+  LCG_VERSION_POSTFIX: "_ATLAS_10"
 ---
 #!/bin/bash -e
 ##############################
@@ -25,9 +25,10 @@ MODULE_OPTIONS="--none"   # manifest-only; the modulefile exists solely to carry
 # AtlasLCG reads $LCG_RELEASE_BASE/LCG_<num><postfix>/LCG_{externals,generators}_<platform>.txt
 # (name;hash;version;dir;deps). dir points straight at the bits install prefixes;
 # a CVMFS publish rewrites it to the published paths (post-relocate.sh below).
-# The ATLAS flavour this branch tracks, LCG_110_ATLAS_5: not from the release,
-# so a dev release builds the view Athena asks for.
-relnum=110; postfix="_ATLAS_5"
+# The ATLAS flavour this branch tracks, LCG_110_ATLAS_10: not from the release,
+# so a dev release builds the view Athena asks for. Keep the postfix in step
+# with env: above and atlasexternals.sh.
+relnum=110; postfix="_ATLAS_10"
 # The install subtree (e.g. x86_64-el9-gcc15-opt) is both what to scan and the LCG
 # platform. $ARCHITECTURE is the raw host arch (x86_64-el9), which holds nothing.
 plat="${LCG_PLATFORM:-${EFFECTIVE_ARCHITECTURE:?}}"
