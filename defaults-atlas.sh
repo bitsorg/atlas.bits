@@ -22,8 +22,9 @@ variables:
   # release its version. `lcg_branch` and `stacks_branch` do move hashes, each
   # through the text it selects: recipes for one, this base's env: and
   # package_family for the other.
+  # Branch dev: Athena on lcg.bits dev.
   release:
-    value: main
+    value: dev
     export: false
   lcg_branch:
     value: "%(release)s"
@@ -34,7 +35,7 @@ variables:
   # Athena ref, --set athena_release=release/25.0.75 (or main, a commit); it also
   # picks atlasexternals. Not exported: a change rebuilds only athena and atlasexternals.
   athena_release:
-    value: "main"
+    value: "release/25.0.81"
     export: false
 
 # The ATLAS CVMFS namespace and layout are in cvmfs.yaml.
