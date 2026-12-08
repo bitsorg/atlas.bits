@@ -38,7 +38,8 @@ _bdir="$PWD/build"
 # wheels into the pip package; Findpip uses PIP_LCGROOT, so drop it.
 unset PIP_ROOT
 # The package filter of the atlasexternals this Athena pins (build_externals.sh
-# clones it again to build), plus CrestApi, which has no ATLAS_BUILD_* flag.
+# clones it again to build), plus CrestApi and CHAI, which ATLAS takes from
+# tdaq-common, which bits builds lack; Athena 25.0.81+ links chai::container.
 _ext=$(sed -n 's/^AthenaExternalsVersion *= *//p' "$SOURCEDIR/Projects/Athena/externals.txt" | tr -d ' \r')
 _ext=${_ext#origin/}
 [ -n "$_ext" ] || { echo "ERROR: no AthenaExternalsVersion in Projects/Athena/externals.txt" >&2; exit 1; }
@@ -51,7 +52,7 @@ _url=https://gitlab.cern.ch/atlas/atlasexternals.git
 git clone -q --depth 1 --branch "$_ext" "$_url" "$_src" 2>/dev/null ||
   { git clone -q "$_url" "$_src" && git -C "$_src" checkout -q "$_ext"; }   # a commit
 _filter="$PWD/athena-package-filters.txt"
-sed '/^- \.\*$/i + External/CrestApi' "$_src/Projects/AthenaExternals/package_filters.txt" > "$_filter"
+sed -e '/^- \.\*$/i + External/CrestApi' -e '/^- \.\*$/i + External/CHAI' "$_src/Projects/AthenaExternals/package_filters.txt" > "$_filter"
 grep -qx '+ External/CrestApi' "$_filter" || { echo "ERROR: no '- .*' line in atlasexternals $_ext package_filters.txt" >&2; exit 1; }
 # CORAL/COOL built here (LCG 110 has none); athena uses only RelationalAccess with
 # SQLite/Frontier, so OracleAccess and CORAL_SERVER (Sun RPC) go. -x stays space-free.
