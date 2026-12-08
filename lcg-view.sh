@@ -1,6 +1,6 @@
 package: lcg-view
 description: Emit an lcgcmake-style LCG release view over the bits LCG closure so ATLAS find_package(LCG N EXACT) resolves against bits-built packages.
-# Versioned by the LCG release (--set release=LCG_<N>).
+# Versioned by the release, which names only its CVMFS segment (e.g. dev).
 version_from: release
 view: true          # `bits enter lcg-view` auto-collapses paths onto the merged view
 requires:
@@ -25,9 +25,9 @@ MODULE_OPTIONS="--none"   # manifest-only; the modulefile exists solely to carry
 # AtlasLCG reads $LCG_RELEASE_BASE/LCG_<num><postfix>/LCG_{externals,generators}_<platform>.txt
 # (name;hash;version;dir;deps). dir points straight at the bits install prefixes;
 # a CVMFS publish rewrites it to the published paths (post-relocate.sh below).
-release="${PKGVERSION:?}"
-relnum="${release#LCG_}"; postfix="_ATLAS_5"
-[[ "$relnum" =~ ^[0-9]+[a-z]?$ ]] || { echo "lcg-view: '$release' is not an LCG release — build with --set release=LCG_<N>" >&2; exit 1; }
+# The ATLAS flavour this branch tracks, LCG_110_ATLAS_5: not from the release,
+# so a dev release builds the view Athena asks for.
+relnum=110; postfix="_ATLAS_5"
 # The install subtree (e.g. x86_64-el9-gcc15-opt) is both what to scan and the LCG
 # platform. $ARCHITECTURE is the raw host arch (x86_64-el9), which holds nothing.
 plat="${LCG_PLATFORM:-${EFFECTIVE_ARCHITECTURE:?}}"

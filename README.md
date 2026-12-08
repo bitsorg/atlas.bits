@@ -120,7 +120,6 @@ AthenaExternals, which `atlasexternals` already builds with ATLAS's own filter.
 
 | Message | Cause and fix |
 |---|---|
-| `lcg-view: 'main' is not an LCG release` | No `--set release=LCG_110` (nor in `bits use build`). |
 | `this Athena wants LCG_<N><postfix>; lcg-view provides ...` | The athena ref wants another LCG than `lcg-view` makes (`LCG_110_ATLAS_5`, for Athena 25.0.71 to 25.0.75). Another postfix needs `lcg-view.sh` and `atlasexternals.sh` changed. |
 | `Athena <version> needs gcc15 ...` | Athena 25.0.74 and later: build with `--defaults atlas::gcc15::opt`. |
 | A download or clone fails in `atlasexternals` or `Athena` | The build needs the network (Prerequisites); with `--sandbox`, the recipes already allow it. |
@@ -132,8 +131,7 @@ AthenaExternals, which `atlasexternals` already builds with ATLAS's own filter.
   default, the `lcg.bits` branch; `--set lcg_branch=<branch>` moves the recipe pool
   alone and `--set stacks_branch=<branch>` the policy layer. `release` no longer enters
   the build environment, so choosing it a different way no longer hashes differently.
-  `lcg-view` stops with an error on the default `main`, because the ATLAS manifest needs
-  an LCG release number.
+  The LCG number and flavour of the manifest are fixed in `lcg-view.sh`, not taken from it.
 - **The LCG view.** `lcg-view` uses `bits overlay lcg` to write
   `LCG_110_ATLAS_5/LCG_externals_<platform>.txt` and `LCG_generators_<platform>.txt` over
   the bits-built closure of `lcg-externals` and `lcg-generators`. The package
