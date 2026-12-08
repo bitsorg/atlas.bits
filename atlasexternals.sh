@@ -4,7 +4,7 @@ version: "%(tag_basename)s"   # the Athena release; ATHENAEXTERNALS_VERSION has 
 tag: "%(athena_release)s"     # athena ref: externals.txt picks atlasexternals, build_externals.sh the rest
 source: https://gitlab.cern.ch/atlas/athena
 requires:
-  - lcg-view            # LCG_RELEASE_BASE and the LCG_110_ATLAS_5 manifest
+  - lcg-view            # LCG_RELEASE_BASE and the LCG_110_ATLAS_10 manifest
   - Python              # AthenaExternals links libpython: it must be bits' at run time
 build_requires:
   - bits-recipe-tools
@@ -13,7 +13,7 @@ build_requires:
   - "GCC-Toolchain:(?!osx)"
 env:
   # Here, not in the shared defaults, so the LCG externals keep stacks' hashes.
-  LCG_VERSION_POSTFIX: "_ATLAS_5"
+  LCG_VERSION_POSTFIX: "_ATLAS_10"
 system:
   # Network on: build_externals.sh clones atlasexternals and downloads Gaudi,
   # ACTS, GeoModel and VecMem (prefetching them would let the sandbox stay closed).

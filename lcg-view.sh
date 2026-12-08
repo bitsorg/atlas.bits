@@ -11,10 +11,10 @@ requires:
 build_requires:
   - bits-recipe-tools
 env:
-  # The directory containing LCG_110_ATLAS_5/, read by consumers.
+  # The directory containing LCG_110_ATLAS_10/, read by consumers.
   LCG_RELEASE_BASE: "$LCG_VIEW_ROOT"
   # Names LCG_<N><postfix>; here, not in the shared defaults, to keep stacks' hashes.
-  LCG_VERSION_POSTFIX: "_ATLAS_5"
+  LCG_VERSION_POSTFIX: "_ATLAS_10"
 ---
 #!/bin/bash -e
 ##############################

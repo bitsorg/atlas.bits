@@ -12,7 +12,7 @@ provides the shared `release` base and the compiler and build-type profiles, and
 [bits-providers](https://github.com/bitsorg/bits-providers) registry.
 
 ```
-lcg.bits (LCG_110)  -->  lcg-view  -->  atlasexternals  -->  Athena
+lcg.bits (LCG_110c) -->  lcg-view  -->  atlasexternals  -->  Athena
   recipe pool           LCG manifest    build_externals.sh    build.sh
 ```
 
@@ -70,8 +70,8 @@ LCG base, AthenaExternals and Athena on the paths, but not Athena's own run-time
 ```bash
 bits init atlas.bits && cd atlas.bits     # or: git clone https://github.com/bitsorg/atlas.bits
 bits use --architecture x86_64-el9 --defaults atlas::gcc15::opt
-bits use build --docker --set release=LCG_110 \
-                        --set athena_release=release/25.0.75
+bits use build --docker --set release=LCG_110_ATLAS_10 \
+                        --set athena_release=release/25.0.81
 bits build --dry-run Athena
 bits build Athena                         # LCG base, AthenaExternals and Athena
 bits enter Athena/latest                  # the paths; to run athena.py, setupATLAS.sh (below)
@@ -120,14 +120,14 @@ AthenaExternals, which `atlasexternals` already builds with ATLAS's own filter.
 
 | Message | Cause and fix |
 |---|---|
-| `lcg-view: 'main' is not an LCG release` | No `--set release=LCG_110` (nor in `bits use build`). |
-| `this Athena wants LCG_<N><postfix>; lcg-view provides ...` | The athena ref wants another LCG than `lcg-view` makes (`LCG_110_ATLAS_5`, for Athena 25.0.71 to 25.0.75). Another postfix needs `lcg-view.sh` and `atlasexternals.sh` changed. |
+| `lcg-view: '...' is not an ATLAS LCG flavour` | The release must name it: `--set release=LCG_110_ATLAS_10`. |
+| `this Athena wants LCG_<N><postfix>; lcg-view provides ...` | The athena ref wants another LCG than `lcg-view` makes (`LCG_110_ATLAS_10`, for Athena 25.0.81). Another postfix needs `lcg-view.sh` and `atlasexternals.sh` changed. |
 | `Athena <version> needs gcc15 ...` | Athena 25.0.74 and later: build with `--defaults atlas::gcc15::opt`. |
 | A download or clone fails in `atlasexternals` or `Athena` | The build needs the network (Prerequisites); with `--sandbox`, the recipes already allow it. |
 
 ## Notes for ATLAS users
 
-- **Always pass the release on the command line** (`--set release=LCG_110`, or record it
+- **Always pass the release on the command line** (`--set release=LCG_110_ATLAS_10`, or record it
   with `bits use` as above). The value names the CVMFS `{release}` path segment and, by
   default, the `lcg.bits` branch; `--set lcg_branch=<branch>` moves the recipe pool
   alone and `--set stacks_branch=<branch>` the policy layer. `release` no longer enters
@@ -135,12 +135,13 @@ AthenaExternals, which `atlasexternals` already builds with ATLAS's own filter.
   `lcg-view` stops with an error on `main`, because the ATLAS manifest needs
   an LCG release number.
 - **The LCG view.** `lcg-view` uses `bits overlay lcg` to write
-  `LCG_110_ATLAS_5/LCG_externals_<platform>.txt` and `LCG_generators_<platform>.txt` over
+  `LCG_110_ATLAS_10/LCG_externals_<platform>.txt` and `LCG_generators_<platform>.txt` over
   the bits-built closure of `lcg-externals` and `lcg-generators`. The package
   directories in these files point straight at the bits install prefixes. ATLAS's own
   `find_package(LCG 110 EXACT)` (AtlasLCG) reads them, so no ATLAS CMake is changed.
-- **The `_ATLAS_5` flavour.** `defaults-atlas.sh` applies the deltas of lcgcmake
-  `heptools-110_ATLAS_5.cmake` on top of the neutral `lcg.bits` LCG_110 branch:
+- **The `_ATLAS_10` flavour.** `defaults-atlas.sh` applies the deltas of lcgcmake
+  `heptools-110_ATLAS_10.cmake` on top of the neutral `lcg.bits` LCG_110c branch
+  (compilebox 08.17 and madgraph5amc 3.8.1.atlas2 are this repository's own recipes):
   generator and xrootd version pins, the ATLAS-patched `epos4`, `hijing` and
   `madgraph5amc` versions, and the CUDA stack. It also disables `DD4hep` and `acts`
   (AthenaExternals builds its own GeoModel and ACTS), `R`, `rpy2`, `onnxruntime` and
@@ -151,7 +152,7 @@ AthenaExternals, which `atlasexternals` already builds with ATLAS's own filter.
 - **What is built.** `athena_release` (default `release/25.0.71` on this branch) is the athena ref of both
   `Athena` and `atlasexternals`: its `externals.txt` picks the atlasexternals version,
   built with that version's own package filter plus CrestApi. The ref must use the LCG
-  that `lcg-view` provides (`LCG_110_ATLAS_5`: 25.0.71 and later), or the build stops.
+  that `lcg-view` provides (`LCG_110_ATLAS_10`: 25.0.81), or the build stops.
   Athena 25.0.74 and later need gcc15 (`athena.sh` checks the compiler first); build an
   older ref with the compiler it was released with, e.g. `--defaults atlas::gcc14::opt`.
   `Athena` currently builds only the `AthExHelloWorld` example and what
@@ -171,9 +172,10 @@ AthenaExternals, which `atlasexternals` already builds with ATLAS's own filter.
 
 | File | Purpose |
 |---|---|
-| `defaults-atlas.sh` | ATLAS overlay: `stacks.bits` base, release tracking, CVMFS layout, `_ATLAS_5` deltas and disables |
-| `lcg-externals.sh`, `lcg-generators.sh` | ATLAS's top-level LCG externals and generators (from the `LCG_110_ATLAS_5` manifest) |
-| `lcg-view.sh` | Writes the `LCG_<N>_ATLAS_5` manifests over the bits-built LCG closure |
+| `defaults-atlas.sh` | ATLAS overlay: `stacks.bits` base, release tracking, CVMFS layout, `_ATLAS_10` deltas and disables |
+| `compilebox.sh`, `madgraph5amc.sh`, `patches/` | compilebox 08.17 and madgraph5amc 3.8.1.atlas2 for `_ATLAS_10`, kept out of the shared LCG_110c recipes |
+| `lcg-externals.sh`, `lcg-generators.sh` | ATLAS's top-level LCG externals and generators (from the `LCG_110_ATLAS_5` manifest, plus ggxy) |
+| `lcg-view.sh` | Writes the `LCG_<N>_ATLAS_<M>` manifest the release names over the bits-built LCG closure |
 | `atlasexternals.sh` | AthenaExternals, built with ATLAS's `build_externals.sh` |
 | `athena.sh` | Athena, built with ATLAS's `build.sh` |
 | `setupATLAS.sh` | Optional `setupATLAS` replacement that uses the bits-built LCG view and projects |

@@ -1,5 +1,5 @@
 package: lcg-externals
-description: ATLAS LCG externals (top-level), seeded from LCG_110_ATLAS_5 (x86_64-el9-gcc15-opt)
+description: ATLAS LCG externals (top-level), seeded from LCG_110_ATLAS_5, unchanged in _ATLAS_10 (x86_64-el9-gcc15-opt)
 version: "1"
 license: Apache-2.0
 requires:
