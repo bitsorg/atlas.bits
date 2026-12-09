@@ -9,7 +9,7 @@ requires:
   - gperftools       
 build_requires:
   - bits-recipe-tools
-  - CMake
+  - CMake4
   - ninja
   - Python
   - "GCC-Toolchain:(?!osx)"
@@ -30,6 +30,10 @@ export LC_ALL=C.UTF-8
 export ATLAS_EXT_DIR="${ATLASEXTERNALS_ROOT}"
 
 unset PIP_ROOT
+# CMake4 ahead of the LCG stack's CMake 3.30.6, which lcg-view puts on PATH:
+# atlasexternals 2.1.99's dictionary functions need CMake 4.3 or newer.
+export PATH="${CMAKE4_ROOT:?}/bin:$PATH"
+cmake --version
 
 # AthExHelloWorld and what `athena.py HelloWorldConfig.py` loads; the build skips the
 # others. PersistencySvc: PoolSvc links it in 25.0.71. No AthLinksSA: its AthLinks

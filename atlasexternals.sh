@@ -8,7 +8,7 @@ requires:
   - Python              # AthenaExternals links libpython: it must be bits' at run time
 build_requires:
   - bits-recipe-tools
-  - CMake
+  - CMake4
   - ninja
   - "GCC-Toolchain:(?!osx)"
 env:
@@ -37,6 +37,10 @@ _bdir="$PWD/build"
 # pip reads PIP_ROOT (bits' <PKG>_ROOT) as --root and would install PyModules'
 # wheels into the pip package; Findpip uses PIP_LCGROOT, so drop it.
 unset PIP_ROOT
+# CMake4 ahead of the LCG stack's CMake 3.30.6, which lcg-view puts on PATH:
+# the externals are built with the CMake Athena is built with.
+export PATH="${CMAKE4_ROOT:?}/bin:$PATH"
+cmake --version
 # The package filter of the atlasexternals this Athena pins (build_externals.sh
 # clones it again to build), plus CrestApi and CHAI, which ATLAS takes from
 # tdaq-common, which bits builds lack; Athena 25.0.81+ links chai::container.
