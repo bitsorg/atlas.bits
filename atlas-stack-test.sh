@@ -5,6 +5,7 @@ requires:
   - Athena
 build_requires:
   - bits-recipe-tools
+  - "GCC-Toolchain:(?!osx)"   # the stack's libstdc++, also when the packages it tests are reused
   - CMake4
 license: Apache-2.0
 ---
