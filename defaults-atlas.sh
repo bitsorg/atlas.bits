@@ -27,7 +27,7 @@ variables:
     value: dev
     export: false
   lcg_branch:
-    value: "%(release)s"
+    value: LCG_110c
     export: false
   stacks_branch:
     value: main
@@ -68,6 +68,15 @@ overrides:
     version: "5.7.3"
   thep8i:
     version: "2.0.6"
+  # LCG_110c's recipes name these tarballs literally, so the pins name them too.
+  superchic:
+    version: "5.7.3"
+    sources:
+      - https://lcgpackages.web.cern.ch/tarFiles/sources/MCGeneratorsTarFiles/superchic-v5.7.3.tar.gz
+  yoda:
+    version: "2.1.4"          # lcg.bits carries the gated 2.1.4 patch
+    sources:
+      - https://lcgpackages.web.cern.ch/tarFiles/sources/MCGeneratorsTarFiles/YODA-2.1.4.tar.gz
   xrootd:
     version: "6.1.1"          # ATLAS pins 6.1.1 over base-110 6.0.3
 

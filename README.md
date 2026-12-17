@@ -12,7 +12,7 @@ provides the shared `release` base and the compiler and build-type profiles, and
 [bits-providers](https://github.com/bitsorg/bits-providers) registry.
 
 ```
-lcg.bits (LCG_110)  -->  lcg-view  -->  atlasexternals  -->  Athena
+lcg.bits (LCG_110c) -->  lcg-view  -->  atlasexternals  -->  Athena
   recipe pool           LCG manifest    build_externals.sh    build.sh
 ```
 
@@ -70,8 +70,8 @@ LCG base, AthenaExternals and Athena on the paths, but not Athena's own run-time
 ```bash
 bits init atlas.bits && cd atlas.bits     # or: git clone https://github.com/bitsorg/atlas.bits
 bits use --architecture x86_64-el9 --defaults atlas::gcc15::opt
-bits use build --docker --set release=LCG_110 \
-                        --set athena_release=release/25.0.75
+bits use build --docker --set release=LCG_110_ATLAS_10 \
+                        --set athena_release=release/25.0.81
 bits build --dry-run Athena
 bits build Athena                         # LCG base, AthenaExternals and Athena
 bits enter Athena/latest                  # the paths; to run athena.py, setupATLAS.sh (below)
@@ -126,7 +126,9 @@ AthenaExternals, which `atlasexternals` already builds with ATLAS's own filter.
 
 ## Notes for ATLAS users
 
-- **Always pass the release on the command line** (`--set release=LCG_110`, or record it
+- **In the bits console**, pick lcg.bits `LCG_110c` as its provider branch: the console's
+  branch is searched before the one the defaults name, so another would win.
+- **Always pass the release on the command line** (`--set release=LCG_110_ATLAS_10`, or record it
   with `bits use` as above). The value names the CVMFS `{release}` path segment and, by
   default, the `lcg.bits` branch; `--set lcg_branch=<branch>` moves the recipe pool
   alone and `--set stacks_branch=<branch>` the policy layer. `release` no longer enters
