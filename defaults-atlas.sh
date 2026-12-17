@@ -2,7 +2,7 @@ package: defaults-atlas
 version: v1
 
 # ATLAS overlay on stacks.bits (--defaults atlas::gcc15::opt): release tracking and
-# the LCG_110 _ATLAS_5 deltas. The LCG postfix and platform live on lcg-view and
+# the LCG_110 _ATLAS_10 deltas. The LCG postfix and platform live on lcg-view and
 # atlasexternals, so the LCG externals keep stacks' hashes.
   
 requires:
@@ -22,11 +22,12 @@ variables:
   # release its version. `lcg_branch` and `stacks_branch` do move hashes, each
   # through the text it selects: recipes for one, this base's env: and
   # package_family for the other.
+  # Branch LCG_110_ATLAS_10: Athena 25.0.81 on lcg.bits LCG_110c.
   release:
-    value: main
+    value: LCG_110_ATLAS_10
     export: false
   lcg_branch:
-    value: "%(release)s"
+    value: LCG_110c
     export: false
   stacks_branch:
     value: main
@@ -34,12 +35,13 @@ variables:
   # Athena ref, --set athena_release=release/25.0.75 (or main, a commit); it also
   # picks atlasexternals. Not exported: a change rebuilds only athena and atlasexternals.
   athena_release:
-    value: "main"
+    value: "release/25.0.81"
     export: false
 
 # The ATLAS CVMFS namespace and layout are in cvmfs.yaml.
 
-# ===== LCG_110 _ATLAS_5 externals deltas (base lcg.bits LCG_110 + these) =====
+# ===== LCG_110 _ATLAS_10 externals deltas (base lcg.bits LCG_110c + these) =====
+# compilebox 08.17 and madgraph5amc 3.8.1.atlas2 are this repository's own recipes.
 overrides:
   # Recipe pool and policy layer, each at the branch its own variable names.
   lcg.bits:
@@ -48,9 +50,6 @@ overrides:
     tag: "%(stacks_branch)s"
 
   # Straight version pins (recipe present, no patch coupling):
-  compilebox:
-    version: "08.14"
-    tag: "08.14"
   herwig3:
     version: "7.3.0p1"
   sherpa:
@@ -60,6 +59,15 @@ overrides:
     tag: "3.0.4.openmpi3"
   thep8i:
     version: "2.0.6"
+  # LCG_110c's recipes name these tarballs literally, so the pins name them too.
+  superchic:
+    version: "5.7.3"
+    sources:
+      - https://lcgpackages.web.cern.ch/tarFiles/sources/MCGeneratorsTarFiles/superchic-v5.7.3.tar.gz
+  yoda:
+    version: "2.1.4"          # lcg.bits carries the gated 2.1.4 patch
+    sources:
+      - https://lcgpackages.web.cern.ch/tarFiles/sources/MCGeneratorsTarFiles/YODA-2.1.4.tar.gz
   xrootd:
     version: "6.1.1"          # ATLAS pins 6.1.1 over base-110 6.0.3
 
@@ -72,7 +80,9 @@ overrides:
   cppcheck:
     version: "2.20.0"
   rivet:
-    version: "4.1.2"
+    version: "4.1.4"
+    sources:
+      - https://lcgpackages.web.cern.ch/tarFiles/sources/MCGeneratorsTarFiles/Rivet-4.1.4.tar.bz2
   thepeg:
     version: "2.3.0"
   vbfnlo:
@@ -101,14 +111,7 @@ overrides:
     sources:
       - https://lcgpackages.web.cern.ch/tarFiles/sources/MCGeneratorsTarFiles/recola2-2.2.4.tar.gz
 
-  # The 3.5.11 tarball; the recipe's 3.5.11.atlas16 patch applies by version.
-  madgraph5amc:
-    version: "3.5.11.atlas16"
-    tag: "3.5.11.atlas16"
-    sources:
-      - https://lcgpackages.web.cern.ch/tarFiles/sources/MCGeneratorsTarFiles/MG5_aMC_v3.5.11.tar.gz
-
-  # _ATLAS_5 lists atlas2, but no atlas2 patch exists anywhere yet.
+  # _ATLAS_10 lists atlas2, but no atlas2 patch exists anywhere yet.
   tauolacpp:
     version: "1.1.9.atlas1"
 
