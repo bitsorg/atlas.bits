@@ -10,8 +10,16 @@
 | Branch | What it is |
 |---|---|
 | `dev` | Development. Pull requests are made against it. |
-| `main` | The latest working version. It is moved forward to `dev` once the nightly builds of `dev` pass; nothing is committed to it directly. |
+| `main` | What the default builds follow. It is moved forward to `dev` at release time; nothing is committed to it directly. |
 | `LCG_…` | The releases. They take fixes only: say in the issue which release needs the fix. |
+
+## Releases
+
+1. At release time `main` is moved forward to `dev` with `git merge --ff-only dev`, and the release branch `LCG_110` is cut from `main`.
+2. Release-only fixes land on the branch. What is built and published from it is tagged `LCG_110_ATLAS_10`, the next flavour `LCG_110_ATLAS_11`, and so on. A tag goes on the release branch, never on `main`, which picks up unrelated work.
+3. Release fixes are merged back into `main`, and `main` into `dev`; they are never cherry-picked. The merge keeps the ancestry honest, and without it the next `dev` to `main` stops being a fast-forward.
+
+`LCG_110` names only a branch; the ATLAS flavour is carried by the tags (`LCG_110_ATLAS_10`, then `LCG_110_ATLAS_11`), which are also the `{release}` path segment. A tag is the only legal `release` value here, because `lcg-view` rejects a bare `LCG_110`, and a round of fixes within one flavour is `LCG_110a_ATLAS_10`. A name that is both a branch and a tag is resolved to the branch in some places and the tag in others, so a build can take the tagged commit while hashing the branch tip. A release branch is cut from `main`, never from another release branch. The release branch is still named `LCG_110_ATLAS_10`.
 
 ## Feature branches
 
