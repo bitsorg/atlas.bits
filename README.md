@@ -61,7 +61,8 @@ Athena built in `sw/` beside it, else the newest published; `BITS_ARCH` picks th
 (default `x86_64-el9-gcc15-opt`).
 
 In the checkout, `bits enter -a x86_64-el9-gcc15-opt Athena/25.0.71-2` instead opens a
-sub-shell from the release view `/cvmfs/bits.cern.ch/atlas/views/LCG_110/<platform>`: the
+sub-shell from the release view `/cvmfs/bits.cern.ch/atlas/views/<release>/<platform>`
+(`LCG_110_ATLAS_10` when the release names the flavour, `LCG_110` from the branch head): the
 LCG base, AthenaExternals and Athena on the paths, but not Athena's own run-time settings
 (`JOBOPTSEARCHPATH`, `DATAPATH`, ...). For `athena.py`, use `setupATLAS.sh`.
 
