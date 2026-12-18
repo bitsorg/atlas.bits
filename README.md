@@ -120,7 +120,7 @@ AthenaExternals, which `atlasexternals` already builds with ATLAS's own filter.
 
 | Message | Cause and fix |
 |---|---|
-| `lcg-view: '...' is not an ATLAS LCG flavour` | The release must name it: `--set release=LCG_110_ATLAS_10`. |
+| `lcg-view: '...' is not an LCG release this branch builds` | Use `LCG_110`, `LCG_110_ATLAS_<M>`, `main` or `dev`. |
 | `this Athena wants LCG_<N><postfix>; lcg-view provides ...` | The athena ref wants another LCG than `lcg-view` makes (`LCG_110_ATLAS_10`, for Athena 25.0.81). Another postfix needs `lcg-view.sh` and `atlasexternals.sh` changed. |
 | `Athena <version> needs gcc15 ...` | Athena 25.0.74 and later: build with `--defaults atlas::gcc15::opt`. |
 | A download or clone fails in `atlasexternals` or `Athena` | The build needs the network (Prerequisites); with `--sandbox`, the recipes already allow it. |
