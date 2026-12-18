@@ -1,6 +1,6 @@
 package: lcg-view
 description: Emit an lcgcmake-style LCG release view over the bits LCG closure so ATLAS find_package(LCG N EXACT) resolves against bits-built packages.
-# Versioned by the release, the ATLAS LCG flavour (--set release=LCG_<N>_ATLAS_<M>).
+# Versioned by the release, which may name the ATLAS flavour (LCG_<N>_ATLAS_<M>).
 version_from: release
 view: true          # `bits enter lcg-view` auto-collapses paths onto the merged view
 requires:
@@ -25,11 +25,20 @@ MODULE_OPTIONS="--none"   # manifest-only; the modulefile exists solely to carry
 # AtlasLCG reads $LCG_RELEASE_BASE/LCG_<num><postfix>/LCG_{externals,generators}_<platform>.txt
 # (name;hash;version;dir;deps). dir points straight at the bits install prefixes;
 # a CVMFS publish rewrites it to the published paths (post-relocate.sh below).
-# The release names the flavour: LCG_110_ATLAS_10 -> 110 and _ATLAS_10. Keep the
-# postfix in env: above and in atlasexternals.sh in step with it.
+# This branch's LCG number and ATLAS flavour; keep in step with env: above and
+# atlasexternals.sh. A release naming another flavour (LCG_110_ATLAS_11) selects
+# it; the branch name, main or dev take the default; anything else is a mistake.
 release="${PKGVERSION:?}"
-[[ "$release" =~ ^LCG_([0-9]+[a-z]?)(_ATLAS_[0-9]+)$ ]] || { echo "lcg-view: '$release' is not an ATLAS LCG flavour — build with --set release=LCG_<N>_ATLAS_<M>" >&2; exit 1; }
-relnum="${BASH_REMATCH[1]}"; postfix="${BASH_REMATCH[2]}"
+relnum=110; postfix="_ATLAS_10"
+case "$release" in
+  main|dev|"LCG_$relnum") ;;
+  *) if [[ "$release" =~ ^LCG_([0-9]+[a-z]?)(_ATLAS_[0-9]+)$ ]]; then
+       relnum="${BASH_REMATCH[1]}"; postfix="${BASH_REMATCH[2]}"
+     else
+       echo "lcg-view: '$release' is not an LCG release this branch builds — use LCG_$relnum, LCG_${relnum}_ATLAS_<M>, main or dev" >&2
+       exit 1
+     fi ;;
+esac
 # The install subtree (e.g. x86_64-el9-gcc15-opt) is both what to scan and the LCG
 # platform. $ARCHITECTURE is the raw host arch (x86_64-el9), which holds nothing.
 plat="${LCG_PLATFORM:-${EFFECTIVE_ARCHITECTURE:?}}"
